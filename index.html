@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dil se cafe | Himayatnagar, Hyderabad - Official Site</title>
+  <meta name="description" content="Dil se cafe in Himayatnagar, Hyderabad offers gourmet snacks, signature KitKat Bowl Cake, artisanal brews and street food under ₹200. Crafted dil-se straight from the heart!">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Three.js 3D Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fixed 3D WebGL Background Canvas -->
+  <canvas id="bg3dCanvas"></canvas>
+
+  <!-- Header & Navigation Bar -->
+  <header class="header" id="navbar">
+    <div class="container header-container">
+      <a href="#" class="logo" id="logoLink">
+        <img src="images/logo.png" alt="Dil se CAFE Logo" class="logo-img">
+        <div class="logo-text">
+          Dil se <span>CAFE</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#story" class="nav-link">Our Story</a></li>
+        <li><a href="#menu" class="nav-link">3D Menu</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#location" class="nav-link">Location & Hours</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="tel:7017404162" class="btn-primary" style="padding: 10px 20px; font-size: 0.88rem;">
+          <i class="fa-solid fa-phone"></i> 70174 04162
+        </a>
+
+        <button class="mobile-toggle" id="mobileMenuBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <video autoplay loop muted playsinline class="hero-bg-video">
+      <source src="videos/d2.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-video-content-wrapper">
+      <div class="hero-content-left">
+        <div class="hero-badge-group">
+          <span class="badge badge-open" id="liveStatusBadge">
+            <span class="dot"></span> Open Now · Closes 11:00 PM
+          </span>
+          <span class="badge badge-gold">
+            <i class="fa-solid fa-indian-rupee-sign"></i> ₹1 – ₹200 per person
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Where Every Dish is Crafted <em>Dil-Se</em>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to Dil se, where every dish is crafted dil-se straight from the heart, with a true Hyderabadi soul. We believe food isn't just a meal—it's an emotion.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#menu" class="btn-primary">
+            <i class="fa-solid fa-utensils"></i> Explore Menu
+          </a>
+          <button class="btn-secondary" id="openReserveModalBtn">
+            <i class="fa-solid fa-calendar-check"></i> Book a Table
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>4.9 ★</h4>
+            <p>Google Customer Rating</p>
+          </div>
+          <div class="stat-item">
+            <h4>100%</h4>
+            <p>Hyderabadi Soul</p>
+          </div>
+          <div class="stat-item">
+            <h4>₹1 - ₹200</h4>
+            <p>Pocket-Friendly Prices</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section class="section" id="story">
+    <div class="container story-grid">
+      <div class="story-card-gallery">
+        <div class="story-img-card 3d-tilt">
+          <img src="images/story_brownie.png" alt="Fudge Brownie with Vanilla Ice Cream at Dil se cafe">
+        </div>
+        <div class="story-img-card 3d-tilt" style="margin-top: 30px;">
+          <img src="images/story_pizza.png" alt="Gourmet Cheese Pizza at Dil se cafe">
+        </div>
+        <div class="story-img-card 3d-tilt" style="grid-column: span 2;">
+          <img src="images/story_waffle.png" alt="Chocolate Marbled Waffle at Dil se cafe">
+        </div>
+      </div>
+
+      <div class="story-content">
+        <span class="section-subtitle">WELCOME TO DIL SE</span>
+        <h2 class="section-title">A Cozy Haven Crafted for Every Food Lover</h2>
+        
+        <p class="section-desc">
+          Located in the heart of Himayatnagar at Doshi Towers, Urdu Galli, <strong>Dil se cafe</strong> brings people together over honest, delicious, and soulful food.
+        </p>
+
+        <div class="quote-box">
+          <p>"Welcome to Dil se, where every dish is crafted dil-se straight from the heart, with a true Hyderabadi soul. We believe food isn't just a meal, it's an emotion."</p>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+          Whether you're craving our loaded KitKat Bowl Cake, warm fudge brownie with ice cream, hand-crafted pizzas, or chocolate waffles, we keep our prices pocket-friendly (₹1 to ₹200) without compromising an ounce of quality or vibe.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Digital Menu Section (Clean Food Photo Columns) -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">OUR MENU</span>
+        <h2 class="section-title">Crafted Straight From The Heart</h2>
+        <p class="section-desc">Explore our signature dishes in 3D physics cards.</p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="menuSearchInput" placeholder="Search dishes (e.g. KitKat, Brownie, Pizza, Waffle)...">
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <button class="pill-btn active" data-category="all">All Items</button>
+          <button class="pill-btn" data-category="desserts">Desserts & Bowl Cakes 🍰</button>
+          <button class="pill-btn" data-category="snacks">Hyderabadi Snacks & Pizza 🥟</button>
+          <button class="pill-btn" data-category="coffee">Artisanal Coffee ☕</button>
+          <button class="pill-btn" data-category="beverages">Chilled Drinks 🍹</button>
+          <button class="pill-btn" data-category="budget">Under ₹99 ⚡</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Continuous Right-to-Left Floating Google Reviews Section -->
+  <section class="section" id="reviews" style="overflow: hidden;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">LOVE FROM HYDERABAD</span>
+        <h2 class="section-title">What Our Guests Say</h2>
+        <p class="section-desc">Real Google reviews floating live from right to left. Hover to pause and read.</p>
+      </div>
+    </div>
+
+    <!-- Floating Marquee Track -->
+    <div class="reviews-marquee-container">
+      <div class="reviews-marquee-track" id="reviewsMarqueeTrack">
+        <!-- Review 1 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹200–400</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"The place was amazing.......full of tasty food ....and great service 🎀 ...loved ittt 🤌🏻🤌🏻🤌🏻 ❤️3"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">B</div>
+            <div class="reviewer-info"><h5>B SWARNALATHA</h5><p>3 weeks ago · Dine in</p></div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"Loved the food Paneer tikka Burger cheese grill sandwich & waffle triple chocolate delicious 😋 i want it again & again"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div class="reviewer-info"><h5>MOHAMMED SAIFUDDIN</h5><p>Local Guide · 21 reviews</p></div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"The place is newly opened with variety of food, snacks and deserts options!!!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">Y</div>
+            <div class="reviewer-info"><h5>Yash Goel</h5><p>Local Guide · 5★</p></div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"I ordered the KitKat Bowl Cake, and it was absolutely delicious!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div class="reviewer-info"><h5>Sarah Sarah</h5><p>Verified Customer</p></div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"I loved it the taste was osm 🥰 nd the service was so good 👍💯 ❤️1"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div class="reviewer-info"><h5>Shubham Singh</h5><p>1 review · a month ago</p></div>
+          </div>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"NICE CAFE AND THE STAFF IS VERY COOPERATIVE!! ❤️2"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div class="reviewer-info"><h5>SIKANDAR ALAM</h5><p>6 reviews · a month ago</p></div>
+          </div>
+        </div>
+
+        <!-- Review 7 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"Must try the grilled sandwich here... loved the vibe! ❤️3"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div class="reviewer-info"><h5>Amit Melwani</h5><p>3 reviews · a month ago</p></div>
+          </div>
+        </div>
+
+        <!-- Review 8 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"I loved the food... i loved the cakes that were in the cup and the waffles were pretty good! Everything was amazing ❤️3"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">J</div>
+            <div class="reviewer-info"><h5>Jabeen Fatima</h5><p>4 reviews · Edited</p></div>
+          </div>
+        </div>
+
+        <!-- Review 9 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"Delicious food and coffees... great spot to hang out!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">P</div>
+            <div class="reviewer-info"><h5>praneeth chandoor</h5><p>5 reviews · 3 days ago</p></div>
+          </div>
+        </div>
+
+        <!-- Review 10 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"The best Food and Place in Himayatnagar!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div class="reviewer-info"><h5>Shahid afridi shaik</h5><p>Local Guide · 20 reviews</p></div>
+          </div>
+        </div>
+
+        <!-- Review 11 -->
+        <div class="review-card-marquee 3d-tilt">
+          <span class="review-badge-price">₹1–200</span>
+          <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="review-text">"The food and the service is excellent here... The food items are yumm... Food prices are very reasonable.."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">C</div>
+            <div class="reviewer-info"><h5>Chakrapani Pulipati</h5><p>1 review · a week ago</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <button class="btn-secondary" id="openReviewModalBtn">
+        <i class="fa-solid fa-pen-to-square"></i> Add Your Review
+      </button>
+    </div>
+  </section>
+
+  <!-- Location & Hours Section -->
+  <section class="section" id="location">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">VISIT US</span>
+        <h2 class="section-title">Location & Operating Hours</h2>
+        <p class="section-desc">Stop by for a warm cup of coffee, sweet desserts, and cozy vibes in Himayatnagar.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="glass-panel info-box 3d-tilt">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="info-details">
+              <h4>Cafe Address</h4>
+              <p>Doshi Towers, Urdu Galli, Avanti Nagar, Himayatnagar, Hyderabad, Telangana 500029</p>
+              <div style="margin-top: 12px; display: flex; gap: 10px;">
+                <a href="https://maps.google.com/?q=Doshi+Towers+Urdu+Galli+Himayatnagar+Hyderabad" target="_blank" class="btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">
+                  <i class="fa-solid fa-map-location-dot"></i> Get Directions
+                </a>
+                <button class="btn-secondary" id="copyAddressBtn" style="padding: 8px 16px; font-size: 0.8rem;">
+                  <i class="fa-regular fa-copy"></i> Copy Address
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="info-details">
+              <h4>Phone / WhatsApp</h4>
+              <p><a href="tel:7017404162" style="color: var(--accent-gold); font-weight: 700;">70174 04162</a></p>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Call for takeaways, table reservations, or inquiries.</p>
+            </div>
+          </div>
+
+          <div class="info-item" style="margin-bottom: 0;">
+            <div class="info-icon">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div class="info-details">
+              <h4>Average Pricing</h4>
+              <p style="color: var(--accent-gold); font-weight: 700;">₹1 – ₹200 per person</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Reported by 13+ foodies. Cash, UPI, Cards accepted.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel info-box 3d-tilt">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+            <h3 class="font-serif" style="font-size: 1.4rem;">Weekly Opening Hours</h3>
+            <span class="badge badge-open" id="hoursBoxStatus">Open Daily</span>
+          </div>
+
+          <div class="hours-table">
+            <div class="hours-row"><span>Monday</span><span>12:00 PM – 11:00 PM</span></div>
+            <div class="hours-row today"><span>Tuesday (Today)</span><span>12:00 PM – 11:00 PM</span></div>
+            <div class="hours-row"><span>Wednesday</span><span>12:00 PM – 11:00 PM</span></div>
+            <div class="hours-row"><span>Thursday</span><span>12:00 PM – 11:00 PM</span></div>
+            <div class="hours-row"><span>Friday</span><span>12:00 PM – 11:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>12:00 PM – 11:00 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>12:00 PM – 11:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation Modal -->
+  <div class="modal-overlay" id="reserveModal">
+    <div class="modal-container">
+      <button class="modal-close" id="closeReserveModalBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div style="text-align: center; margin-bottom: 24px;">
+        <span class="section-subtitle">DIL SE CAFE</span>
+        <h3 class="font-serif" style="font-size: 1.8rem;">Reserve a Table</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Join us for cozy ambience and great food in Himayatnagar.</p>
+      </div>
+
+      <form id="reserveForm">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="resName" placeholder="e.g. Rahul Verma" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="resPhone" placeholder="e.g. 0987654321" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-control" id="resDate" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time Slot</label>
+            <select class="form-control" id="resTime" required>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="06:00 PM">06:00 PM</option>
+              <option value="08:00 PM">08:00 PM</option>
+              <option value="09:30 PM">09:30 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Number of Guests</label>
+          <select class="form-control" id="resGuests" required>
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests" selected>2 Guests</option>
+            <option value="3-4 Guests">3-4 Guests</option>
+            <option value="5+ Guests">5+ Guests (Party)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+          <i class="fa-solid fa-check"></i> Confirm Reservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Write Review Modal -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-container">
+      <button class="modal-close" id="closeReviewModalBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div style="text-align: center; margin-bottom: 24px;">
+        <span class="section-subtitle">SHARE YOUR EXPERIENCE</span>
+        <h3 class="font-serif" style="font-size: 1.8rem;">Write a Review</h3>
+      </div>
+
+      <form id="reviewForm">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="revName" placeholder="e.g. Ananya Sharma" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Rating</label>
+          <select class="form-control" id="revRating" required>
+            <option value="5">⭐⭐⭐⭐⭐ (5/5) - Excellent</option>
+            <option value="4">⭐⭐⭐⭐ (4/5) - Great</option>
+            <option value="3">⭐⭐⭐ (3/5) - Good</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Feedback</label>
+          <textarea class="form-control" id="revText" rows="4" placeholder="Tell us what you loved about our food or ambience..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i> Submit Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Floating Call & WhatsApp Quick Buttons (Always Visible Fixed Bottom-Right) -->
+  <div class="floating-contact-group" id="floatingContactGroup">
+    <a href="tel:7017404162" class="floating-btn float-call" title="Call Cafe Owner (70174 04162)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1A17.93 17.93 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.27 1.11l-2.37 2.37z"/></svg>
+      <span class="float-tooltip">Call 7017404162</span>
+    </a>
+    <a href="https://wa.me/7017404162" target="_blank" class="floating-btn float-whatsapp" title="WhatsApp Cafe Owner (70174 04162)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0012.04 2zm.01 16.65c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 012.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.12-.56.12-.17.25-.64.8-.79.96-.15.17-.3.19-.55.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.09-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.71 4.29 3.8.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/></svg>
+      <span class="float-tooltip">WhatsApp Owner</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <img src="images/logo.png" alt="Dil se CAFE Logo" class="logo-img">
+          <div class="logo-text">
+            Dil se <span>CAFE</span>
+          </div>
+        </a>
+        <p>Crafted dil-se straight from the heart, with a true Hyderabadi soul. Visit us at Himayatnagar for unforgettable desserts and coffee.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">3D Digital Menu</a></li>
+          <li><a href="#reviews">Google Reviews</a></li>
+          <li><a href="#location">Find Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Contact Cafe</h4>
+        <ul class="footer-links">
+          <li><i class="fa-solid fa-phone gold-text"></i> 70174 04162</li>
+          <li><i class="fa-solid fa-location-dot gold-text"></i> Doshi Towers, Urdu Galli, Himayatnagar</li>
+          <li><i class="fa-solid fa-clock gold-text"></i> 12:00 PM – 11:00 PM Daily</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Dil se CAFE. All rights reserved. Crafted with Dil-Se in Hyderabad.</p>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
