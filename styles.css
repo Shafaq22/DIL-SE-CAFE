@@ -111,14 +111,21 @@ img {
 }
 
 .glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-light);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(226, 183, 115, 0.02) 50%, rgba(10, 5, 4, 0.75) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(226, 183, 115, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 10px 35px 0 rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   transform-style: preserve-3d;
-  transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(226, 183, 115, 0.6);
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 25px rgba(226, 183, 115, 0.25);
 }
 
 .btn-primary {
@@ -619,19 +626,30 @@ img {
 .pill-btn {
   padding: 10px 20px;
   border-radius: var(--radius-full);
-  background: rgba(26, 16, 13, 0.6);
-  border: 1px solid var(--border-light);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(226, 183, 115, 0.03) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 183, 115, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
   color: var(--text-muted);
   font-size: 0.9rem;
   font-weight: 600;
   transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-.pill-btn:hover, .pill-btn.active {
-  background: var(--accent-gold);
+.pill-btn:hover {
+  background: rgba(226, 183, 115, 0.2);
+  border-color: rgba(226, 183, 115, 0.5);
+  color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+.pill-btn.active {
+  background: linear-gradient(135deg, #e2b773 0%, #c49348 100%);
   color: #120907;
   border-color: var(--accent-gold);
-  box-shadow: 0 4px 20px rgba(226, 183, 115, 0.35);
+  box-shadow: 0 6px 25px rgba(226, 183, 115, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .menu-grid {
@@ -763,23 +781,27 @@ img {
   box-shadow: 0 4px 15px rgba(226, 183, 115, 0.3);
 }
 
-.inspect-3d-btn {
-  width: 38px;
-  height: 38px;
+.quick-wa-btn {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(226, 183, 115, 0.08);
-  border: 1px solid var(--border-light);
-  color: var(--accent-gold);
+  background: rgba(37, 211, 102, 0.15);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  color: #25D366;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 1.15rem;
   transition: var(--transition);
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
-.inspect-3d-btn:hover {
-  background: var(--accent-gold);
-  color: #120907;
+.quick-wa-btn:hover {
+  background: #25D366;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  transform: scale(1.08);
 }
 
 /* ==========================================================================
@@ -822,10 +844,20 @@ img {
   justify-content: space-between;
   position: relative;
   transform-style: preserve-3d;
-  background: rgba(26, 16, 13, 0.85);
-  border: 1px solid var(--border-medium);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(226, 183, 115, 0.03) 50%, rgba(18, 9, 7, 0.8) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(226, 183, 115, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card-marquee:hover {
+  border-color: rgba(226, 183, 115, 0.6);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 20px rgba(226, 183, 115, 0.2);
 }
 
 .review-card-marquee::before {

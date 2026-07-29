@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dil se cafe - 3D WebGL & Showcase Columns Application Logic
+   Dil se cafe - Direct WhatsApp Availability Check Application Logic
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -125,13 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuSearchInput = document.getElementById('menuSearchInput');
   const categoryPills = document.getElementById('categoryPills');
 
-  // Modals
-  const reserveModal = document.getElementById('reserveModal');
-  const openReserveModalBtn = document.getElementById('openReserveModalBtn');
-  const closeReserveModalBtn = document.getElementById('closeReserveModalBtn');
-  const reserveForm = document.getElementById('reserveForm');
-  const resDateInput = document.getElementById('resDate');
-
   const reviewModal = document.getElementById('reviewModal');
   const openReviewModalBtn = document.getElementById('openReviewModalBtn');
   const closeReviewModalBtn = document.getElementById('closeReviewModalBtn');
@@ -147,13 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
     mouseX = (e.clientX / window.innerWidth) * 2 - 1;
     mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
   });
-
-  // Set Default Reservation Date
-  if (resDateInput) {
-    const today = new Date().toISOString().split('T')[0];
-    resDateInput.setAttribute('min', today);
-    resDateInput.value = today;
-  }
 
   // Check Open / Closed Status
   function updateBusinessStatus() {
@@ -178,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Render Clean Food Item Columns
+  // Render Menu Cards with Direct WhatsApp Availability Check Button
   function renderMenu() {
     const filtered = menuItems.filter(item => {
       const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
@@ -197,22 +183,32 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    menuGrid.innerHTML = filtered.map(item => `
-      <div class="glass-panel menu-card 3d-tilt" data-id="${item.id}">
-        <div class="glare"></div>
-        <div class="menu-card-img">
-          <img src="${item.img}" alt="${item.title}">
-          <span class="menu-card-badge">${item.badge}</span>
-        </div>
-        <div class="menu-card-content">
-          <div class="menu-card-header">
-            <h3 class="menu-item-title">${item.title}</h3>
-            <span class="menu-item-price">₹${item.price}</span>
+    menuGrid.innerHTML = filtered.map(item => {
+      const availMsg = `Hello Dil Se Cafe! 🍽️\n\nIs this item currently available?\n• ${item.title} - ₹${item.price}\n\nPlease confirm availability. Thank you!`;
+      const quickWaUrl = `https://wa.me/917017404162?text=${encodeURIComponent(availMsg)}`;
+
+      return `
+        <div class="glass-panel menu-card 3d-tilt" data-id="${item.id}">
+          <div class="glare"></div>
+          <div class="menu-card-img">
+            <img src="${item.img}" alt="${item.title}">
+            <span class="menu-card-badge">${item.badge}</span>
           </div>
-          <p class="menu-item-desc">${item.desc}</p>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-item-title">${item.title}</h3>
+              <span class="menu-item-price">₹${item.price}</span>
+            </div>
+            <p class="menu-item-desc">${item.desc}</p>
+            <div class="menu-card-footer">
+              <a href="${quickWaUrl}" target="_blank" class="add-cart-btn" style="width: 100%; justify-content: center; text-decoration: none;">
+                <i class="fa-brands fa-whatsapp"></i> Check Availability on WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     bind3DTiltEvents();
   }
@@ -230,20 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
   menuSearchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value;
     renderMenu();
-  });
-
-  // Table Reservation Modal
-  openReserveModalBtn.addEventListener('click', () => reserveModal.classList.add('active'));
-  closeReserveModalBtn.addEventListener('click', () => reserveModal.classList.remove('active'));
-  reserveForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('resName').value;
-    const date = document.getElementById('resDate').value;
-    const time = document.getElementById('resTime').value;
-    const guests = document.getElementById('resGuests').value;
-    reserveModal.classList.remove('active');
-    reserveForm.reset();
-    showToast(`🎉 Table reserved for <strong>${name}</strong> on ${date} at ${time} (${guests})!`);
   });
 
   // Write Review Modal

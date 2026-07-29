@@ -38,7 +38,7 @@
       <ul class="nav-links">
         <li><a href="#hero" class="nav-link active">Home</a></li>
         <li><a href="#story" class="nav-link">Our Story</a></li>
-        <li><a href="#menu" class="nav-link">3D Menu</a></li>
+        <li><a href="#menu" class="nav-link">Menu & Availability</a></li>
         <li><a href="#reviews" class="nav-link">Reviews</a></li>
         <li><a href="#location" class="nav-link">Location & Hours</a></li>
       </ul>
@@ -84,9 +84,9 @@
           <a href="#menu" class="btn-primary">
             <i class="fa-solid fa-utensils"></i> Explore Menu
           </a>
-          <button class="btn-secondary" id="openReserveModalBtn">
-            <i class="fa-solid fa-calendar-check"></i> Book a Table
-          </button>
+          <a href="tel:7017404162" class="btn-secondary">
+            <i class="fa-solid fa-phone"></i> Call 70174 04162
+          </a>
         </div>
 
         <div class="hero-stats">
@@ -124,7 +124,7 @@
 
       <div class="story-content">
         <span class="section-subtitle">WELCOME TO DIL SE</span>
-        <h2 class="section-title">A Cozy Haven Crafted for Every Food Lover</h2>
+        <h2 class="section-title">A Cozy Heaven Crafted for Every Food Lover</h2>
         
         <p class="section-desc">
           Located in the heart of Himayatnagar at Doshi Towers, Urdu Galli, <strong>Dil se cafe</strong> brings people together over honest, delicious, and soulful food.
@@ -141,13 +141,13 @@
     </div>
   </section>
 
-  <!-- 3D Digital Menu Section (Clean Food Photo Columns) -->
+  <!-- Digital Menu Section (WhatsApp Availability Check) -->
   <section class="section" id="menu">
     <div class="container">
       <div class="section-header">
         <span class="section-subtitle">OUR MENU</span>
         <h2 class="section-title">Crafted Straight From The Heart</h2>
-        <p class="section-desc">Explore our signature dishes in 3D physics cards.</p>
+        <p class="section-desc">Click any dish to check instant item availability on WhatsApp!</p>
       </div>
 
       <div class="menu-controls">
@@ -351,7 +351,7 @@
             <div class="info-details">
               <h4>Phone / WhatsApp</h4>
               <p><a href="tel:7017404162" style="color: var(--accent-gold); font-weight: 700;">70174 04162</a></p>
-              <p style="font-size: 0.82rem; color: var(--text-muted);">Call for takeaways, table reservations, or inquiries.</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Call for takeaways or inquiries.</p>
             </div>
           </div>
 
@@ -386,65 +386,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Table Reservation Modal -->
-  <div class="modal-overlay" id="reserveModal">
-    <div class="modal-container">
-      <button class="modal-close" id="closeReserveModalBtn">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div style="text-align: center; margin-bottom: 24px;">
-        <span class="section-subtitle">DIL SE CAFE</span>
-        <h3 class="font-serif" style="font-size: 1.8rem;">Reserve a Table</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Join us for cozy ambience and great food in Himayatnagar.</p>
-      </div>
-
-      <form id="reserveForm">
-        <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input type="text" class="form-control" id="resName" placeholder="e.g. Rahul Verma" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Phone Number</label>
-          <input type="tel" class="form-control" id="resPhone" placeholder="e.g. 0987654321" required>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Date</label>
-            <input type="date" class="form-control" id="resDate" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Time Slot</label>
-            <select class="form-control" id="resTime" required>
-              <option value="12:00 PM">12:00 PM</option>
-              <option value="02:00 PM">02:00 PM</option>
-              <option value="04:00 PM">04:00 PM</option>
-              <option value="06:00 PM">06:00 PM</option>
-              <option value="08:00 PM">08:00 PM</option>
-              <option value="09:30 PM">09:30 PM</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Number of Guests</label>
-          <select class="form-control" id="resGuests" required>
-            <option value="1 Guest">1 Guest</option>
-            <option value="2 Guests" selected>2 Guests</option>
-            <option value="3-4 Guests">3-4 Guests</option>
-            <option value="5+ Guests">5+ Guests (Party)</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
-          <i class="fa-solid fa-check"></i> Confirm Reservation
-        </button>
-      </form>
-    </div>
-  </div>
 
   <!-- Write Review Modal -->
   <div class="modal-overlay" id="reviewModal">
@@ -494,7 +435,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1A17.93 17.93 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.27 1.11l-2.37 2.37z"/></svg>
       <span class="float-tooltip">Call 7017404162</span>
     </a>
-    <a href="https://wa.me/7017404162" target="_blank" class="floating-btn float-whatsapp" title="WhatsApp Cafe Owner (70174 04162)">
+    <a href="https://wa.me/917017404162" target="_blank" class="floating-btn float-whatsapp" title="WhatsApp Cafe Owner (70174 04162)">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0012.04 2zm.01 16.65c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 012.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.12-.56.12-.17.25-.64.8-.79.96-.15.17-.3.19-.55.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.09-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.71 4.29 3.8.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/></svg>
       <span class="float-tooltip">WhatsApp Owner</span>
     </a>
