@@ -196,8 +196,13 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="menu-card-content">
             <div class="menu-card-header">
-              <h3 class="menu-item-title">${item.title}</h3>
-              <span class="menu-item-price">₹${item.price}</span>
+              <div>
+                <h3 class="menu-item-title">${item.title}</h3>
+                <span class="menu-item-price">₹${item.price}</span>
+              </div>
+              <a href="${quickWaUrl}" target="_blank" class="quick-wa-btn" title="Check Availability on WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
             </div>
             <p class="menu-item-desc">${item.desc}</p>
             <div class="menu-card-footer">
